@@ -57,6 +57,27 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        // Flow visualizer node colors
+        node: {
+          browser: "hsl(var(--node-browser))",
+          "browser-foreground": "hsl(var(--node-browser-foreground))",
+          server: "hsl(var(--node-server))",
+          "server-foreground": "hsl(var(--node-server-foreground))",
+          client: "hsl(var(--node-client))",
+          "client-foreground": "hsl(var(--node-client-foreground))",
+          api: "hsl(var(--node-api))",
+          "api-foreground": "hsl(var(--node-api-foreground))",
+          database: "hsl(var(--node-database))",
+          "database-foreground": "hsl(var(--node-database-foreground))",
+        },
+        code: {
+          bg: "hsl(var(--code-bg))",
+          keyword: "hsl(var(--code-keyword))",
+          string: "hsl(var(--code-string))",
+          function: "hsl(var(--code-function))",
+          comment: "hsl(var(--code-comment))",
+          highlight: "hsl(var(--code-highlight))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -65,25 +86,41 @@ export default {
       },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        "pulse-glow": {
+          "0%, 100%": { 
+            boxShadow: "0 0 8px 2px hsl(var(--glow-active) / 0.4)",
           },
-          to: {
-            height: "0",
+          "50%": { 
+            boxShadow: "0 0 16px 4px hsl(var(--glow-active) / 0.6)",
           },
+        },
+        "fade-in": {
+          from: { opacity: "0", transform: "translateY(10px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "slide-in-left": {
+          from: { opacity: "0", transform: "translateX(-20px)" },
+          to: { opacity: "1", transform: "translateX(0)" },
+        },
+        "slide-in-right": {
+          from: { opacity: "0", transform: "translateX(20px)" },
+          to: { opacity: "1", transform: "translateX(0)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "pulse-glow": "pulse-glow 1.5s ease-in-out infinite",
+        "fade-in": "fade-in 0.4s ease-out",
+        "slide-in-left": "slide-in-left 0.3s ease-out",
+        "slide-in-right": "slide-in-right 0.3s ease-out",
       },
     },
   },
