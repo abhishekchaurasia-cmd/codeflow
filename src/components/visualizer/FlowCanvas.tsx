@@ -8,7 +8,7 @@ import ReactFlow, {
   useEdgesState,
 } from "reactflow";
 import "reactflow/dist/style.css";
-import { BrowserNode, ServerNode, ClientNode, ApiNode, DatabaseNode, ActionNode, DataNode } from "./NodeTypes";
+import { BrowserNode, ServerNode, ClientNode, ApiNode, DatabaseNode, ActionNode, DataNode, FunctionNode } from "./NodeTypes";
 
 const nodeTypes = {
   browserNode: BrowserNode,
@@ -18,44 +18,20 @@ const nodeTypes = {
   databaseNode: DatabaseNode,
   actionNode: ActionNode,
   dataNode: DataNode,
-  functionNode: ActionNode, // Reuse ActionNode for function nodes
+  functionNode: FunctionNode,
 };
 
 function mapNodeType(internalType: string): string {
   switch (internalType) {
-    case 'browser':
-      return 'browserNode';
-    case 'server':
-      return 'serverNode';
-    case 'client':
-      return 'clientNode';
-    case 'api':
-      return 'apiNode';
-    case 'database':
-      return 'databaseNode';
-    case 'function':
-      return 'actionNode'; // Using actionNode for function nodes
-    case 'action':
-      return 'actionNode';
-    case 'data':
-      return 'dataNode';
-    // Handle new semantic node types
-    case 'serverComponent':
-      return 'serverNode';
-    case 'dataFetch':
-      return 'apiNode';
-    case 'htmlContent':
-      return 'actionNode';
-    case 'clientComponent':
-      return 'clientNode';
-    case 'clientState':
-      return 'functionNode';
-    case 'hydration':
-      return 'actionNode';
-    case 'interactiveUI':
-      return 'actionNode';
-    default:
-      return 'actionNode'; // Default fallback
+    case 'browser': return 'browserNode';
+    case 'server': return 'serverNode';
+    case 'client': return 'clientNode';
+    case 'api': return 'apiNode';
+    case 'database': return 'databaseNode';
+    case 'function': return 'functionNode';
+    case 'action': return 'actionNode';
+    case 'data': return 'dataNode';
+    default: return 'actionNode';
   }
 }
 
@@ -67,10 +43,9 @@ interface FlowCanvasProps {
 }
 
 export default function FlowCanvas({ nodes: initialNodes, edges: initialEdges, activeNodeIds, activeEdgeIds }: FlowCanvasProps) {
-  const styledNodes = useMemo(() => 
+  const styledNodes = useMemo(() =>
     initialNodes.map(node => ({
       ...node,
-      // Map internal node types to React Flow component types
       type: mapNodeType(node.type),
       data: { ...node.data, isActive: activeNodeIds.includes(node.id) },
     })), [initialNodes, activeNodeIds]);
@@ -78,17 +53,15 @@ export default function FlowCanvas({ nodes: initialNodes, edges: initialEdges, a
   const styledEdges = useMemo(() =>
     initialEdges.map(edge => ({
       ...edge,
+      type: 'default', // Using Bezier as default
       animated: activeEdgeIds.includes(edge.id),
       style: {
-        stroke: activeEdgeIds.includes(edge.id) ? "hsl(221, 83%, 53%)" : "hsl(215, 16%, 75%)",
+        stroke: activeEdgeIds.includes(edge.id) ? "hsl(var(--primary))" : "hsl(var(--border))",
         strokeWidth: activeEdgeIds.includes(edge.id) ? 3 : 2,
-        strokeDasharray: activeEdgeIds.includes(edge.id) ? "5,5" : undefined,
+        opacity: activeEdgeIds.includes(edge.id) ? 1 : 0.4,
       },
-      labelStyle: { fill: "hsl(215, 16%, 47%)", fontSize: 12 },
+      labelStyle: { fill: "hsl(var(--muted-foreground))", fontSize: 11, fontWeight: 500 },
     })), [initialEdges, activeEdgeIds]);
-
-  const [nodes] = useNodesState(styledNodes);
-  const [edges] = useEdgesState(styledEdges);
 
   return (
     <ReactFlow
@@ -98,10 +71,10 @@ export default function FlowCanvas({ nodes: initialNodes, edges: initialEdges, a
       fitView
       fitViewOptions={{ padding: 0.2 }}
       proOptions={{ hideAttribution: true }}
-      className="bg-muted/20"
+      className="bg-background"
     >
-      <Background color="hsl(215, 16%, 85%)" gap={20} size={1} />
-      <Controls className="bg-card border rounded-lg shadow-sm" />
+      <Background color="hsl(var(--primary) / 0.05)" gap={20} size={1} />
+      <Controls className="bg-card border-2 shadow-xl rounded-xl" />
     </ReactFlow>
   );
 }

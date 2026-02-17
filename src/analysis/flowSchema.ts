@@ -19,6 +19,7 @@ export type FlowEdge = {
 export type ExecutionStep = {
   title: string;
   description: string;
+  explanation?: string; // Newbie-friendly explanation
   codeLines: number[];
   highlightMatch?: string[];
 };

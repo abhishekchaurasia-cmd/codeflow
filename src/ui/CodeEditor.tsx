@@ -18,21 +18,21 @@ const CodeEditor = ({ onAnalysisComplete, onAnalysisStatusChange }: CodeEditorPr
     }
 
     setIsLoading(true);
-    onAnalysisStatusChange('Analyzing code with Phi-3...');
-    
+    onAnalysisStatusChange('Analyzing code with Ollama...');
+
     try {
       const result = await analyzeCode(code);
-      
+
       if (result.nodes.length === 0 && result.steps.length === 0) {
         onAnalysisStatusChange('No patterns detected in the code. Try adding fetch(), import, or use client statements.');
       } else {
         onAnalysisStatusChange(`Analysis complete: ${result.nodes.length} nodes, ${result.steps.length} steps`);
       }
-      
+
       onAnalysisComplete(result);
     } catch (error) {
       console.error('Analysis error:', error);
-      onAnalysisStatusChange('Error analyzing code. Please check the syntax or ensure Phi-3 is running on localhost:11434');
+      onAnalysisStatusChange('Error analyzing code. Please check the syntax or ensure Ollama is running on localhost:11434');
     } finally {
       setIsLoading(false);
     }

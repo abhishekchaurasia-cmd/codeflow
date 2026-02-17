@@ -150,12 +150,18 @@
 }
 
 .react-flow__edge-path {
-  @apply transition-all duration-300;
+  @apply transition-all duration-500;
+}
+
+/* Glassmorphism */
+.glass-node {
+  @apply backdrop-blur-md bg-white/20 dark:bg-black/20 border-white/30 dark:border-white/10;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
 }
 
 /* Glow effect for active nodes */
 .node-active {
-  filter: drop-shadow(0 0 12px hsl(var(--glow-active) / 0.6));
+  filter: drop-shadow(0 0 15px hsl(var(--glow-active) / 0.5));
 }
 
 /* Animated edge effect */
@@ -169,20 +175,25 @@
 }
 
 .edge-animated {
-  stroke-dasharray: 5 5;
-  animation: flow-dash 0.5s linear infinite;
+  stroke-dasharray: 6 6;
+  animation: flow-dash 0.8s linear infinite;
+}
+
+/* Smooth Bezier Edge Gradient */
+.react-flow__edge-path {
+  stroke-linecap: round;
 }
 
 /* Code highlight animation */
 @keyframes code-highlight-pulse {
   0%, 100% {
-    background-color: hsl(var(--code-highlight));
+    background-color: hsl(var(--code-highlight) / 0.8);
   }
   50% {
-    background-color: hsl(var(--code-highlight) / 0.5);
+    background-color: hsl(var(--code-highlight) / 0.3);
   }
 }
 
 .code-line-active {
-  animation: code-highlight-pulse 1.5s ease-in-out infinite;
+  animation: code-highlight-pulse 2s ease-in-out infinite;
 }
